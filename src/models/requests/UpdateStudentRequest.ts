@@ -1,7 +1,7 @@
 
 export interface UpdateStudentRequest {
-    name : string;
-    email : string;
-    place : string;
-    batch : string;
+    name: string;
+    email: string;
+    place: string;
+    batch: string;
 }

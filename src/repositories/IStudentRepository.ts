@@ -5,16 +5,16 @@ import { StudentResponse } from "../models/responses/StudentResponse";
 
 export interface IStudentRepository {
 
-    createStudent (student : CreateStudentRequest) : Promise<number>;
+    createStudent(student: CreateStudentRequest): Promise<number>;
 
-    findAllStudents() : Promise<StudentResponse[]>;
+    findAllStudents(): Promise<StudentResponse[]>;
 
-    findById( id : number) : Promise<StudentResponse | null>;
+    findById(id: number): Promise<StudentResponse | null>;
 
-    findByEmail(email : string) : Promise<StudentResponse | null>;
+    findByEmail(email: string): Promise<StudentResponse | null>;
 
-    updateStudent ( id : number, student : UpdateStudentRequest ) : Promise<void>;
+    updateStudent(id: number, student: UpdateStudentRequest): Promise<void>;
 
-    deleteStudent ( id : number) : Promise<void>;
+    deleteStudent(id: number): Promise<void>;
 
 }

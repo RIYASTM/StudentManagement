@@ -9,8 +9,8 @@ import { ResultSetHeader } from "mysql2";
 import { RowDataPacket } from "mysql2";
 
 export class StudentRepository
-implements IStudentRepository{
-    
+    implements IStudentRepository {
+
     async createStudent(student: CreateStudentRequest): Promise<number> {
         try {
             const [result] = await pool.execute<ResultSetHeader>(
@@ -29,7 +29,7 @@ implements IStudentRepository{
         } catch (error) {
             console.error(error)
             throw error;
-            
+
         }
     }
 
@@ -48,14 +48,14 @@ implements IStudentRepository{
 
     async findById(id: number): Promise<StudentResponse | null> {
         try {
-            
+
             const [result] = await pool.execute<RowDataPacket[]>(
                 `SELECT id, name, email, place, batch from students
                 where id = ?`,
                 [id]
             )
 
-            if(result.length < 1) return null
+            if (result.length < 1) return null
             return result[0] as StudentResponse
         } catch (error) {
             console.error(error)
@@ -71,7 +71,7 @@ implements IStudentRepository{
                 [email]
             )
 
-            if(result.length === 0) return null
+            if (result.length === 0) return null
             return result[0] as StudentResponse
 
         } catch (error) {
@@ -82,7 +82,7 @@ implements IStudentRepository{
 
     async updateStudent(id: number, student: UpdateStudentRequest): Promise<void> {
         try {
-            
+
             const [result] = await pool.execute<ResultSetHeader>(
                 `UPDATE students
                 set 
@@ -101,7 +101,7 @@ implements IStudentRepository{
                 ]
             )
 
-            if(result.affectedRows === 0) throw new Error('Student not found')
+            if (result.affectedRows === 0) throw new Error('Student not found')
 
         } catch (error) {
             console.error(error)
@@ -111,13 +111,13 @@ implements IStudentRepository{
 
     async deleteStudent(id: number): Promise<void> {
         try {
-            const [result] = await pool.execute<ResultSetHeader> (
+            const [result] = await pool.execute<ResultSetHeader>(
                 `DELETE FROM students
                 where id = ?`,
                 [id]
             )
 
-            if(result.affectedRows === 0) throw new Error ('Student not found')
+            if (result.affectedRows === 0) throw new Error('Student not found')
         } catch (error) {
             console.error(error)
             throw error

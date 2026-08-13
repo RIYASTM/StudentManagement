@@ -26,5 +26,4 @@ router.post('/students/edit/:id', controller.updateStudent.bind(controller))
 router.post('/students/delete/:id', controller.deleteStudent.bind(controller))
 
 
-
 export default router;
